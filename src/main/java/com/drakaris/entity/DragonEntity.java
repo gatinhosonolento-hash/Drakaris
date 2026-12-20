@@ -33,7 +33,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.SitWhenOrderedToSitGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
@@ -156,7 +155,7 @@ public class DragonEntity extends TamableAnimal {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new SitWhenOrderedToSitGoal(this));
+        this.goalSelector.addGoal(2, new SitGoal(this));
         this.goalSelector.addGoal(3, new FireGoal(this));
         this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.2D, true) {
             @Override
@@ -172,6 +171,37 @@ public class DragonEntity extends TamableAnimal {
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
+    }
+
+    /** Faz o dragão ficar sentado (parado) quando o dono manda. */
+    private static class SitGoal extends Goal {
+        private final DragonEntity dragon;
+
+        SitGoal(DragonEntity dragon) {
+            this.dragon = dragon;
+            this.setFlags(EnumSet.of(Flag.JUMP, Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            return dragon.isTame() && dragon.isOrderedToSit() && dragon.onGround();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return dragon.isOrderedToSit();
+        }
+
+        @Override
+        public void start() {
+            dragon.getNavigation().stop();
+            dragon.setInSittingPose(true);
+        }
+
+        @Override
+        public void stop() {
+            dragon.setInSittingPose(false);
+        }
     }
 
     /** Dispara rajadas de fogo no alvo quando o dragão adulto está livre (sem cavaleiro). */
