@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OBO",
+    "BEB",
+    "OBO"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:emerald"
+    },
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "E": {
+      "item": "minecraft:egg"
+    }
+  },
+  "result": {
+    "id": "drakaris:dragon_egg_green",
+    "count": 1
+  }
+}

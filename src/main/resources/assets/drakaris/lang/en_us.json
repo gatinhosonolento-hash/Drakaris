@@ -1,0 +1,11 @@
+{
+  "itemGroup.drakaris": "Drakaris - Dragons",
+  "item.drakaris.dragon_egg_black": "Black Dragon Egg",
+  "item.drakaris.dragon_egg_green": "Green Dragon Egg",
+  "item.drakaris.dragon_egg_cream": "Cream Dragon Egg",
+  "item.drakaris.dragon_scale": "Dragon Scale",
+  "item.drakaris.dragon_spawn_egg": "Dragon Spawn Egg",
+  "entity.drakaris.dragon": "Dragon",
+  "key.drakaris.breathe": "Breathe fire (mounted)",
+  "key.categories.drakaris": "Drakaris"
+}
